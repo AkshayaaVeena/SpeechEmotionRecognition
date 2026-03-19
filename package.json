@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "react-audio-recorder": "^2.2.0"
+  }
+}
