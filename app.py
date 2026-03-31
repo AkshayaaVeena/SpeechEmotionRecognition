@@ -1,8 +1,10 @@
 from flask import Flask, request, jsonify
+from flask_cors import CORS   # ✅ ADD THIS
 import joblib
 from train import extract_features
 
 app = Flask(__name__)
+CORS(app)   # ✅ VERY IMPORTANT LINE
 
 model = joblib.load("ser_model.pkl")
 

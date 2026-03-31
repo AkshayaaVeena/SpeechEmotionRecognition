@@ -28,10 +28,13 @@ def extract_features(file_path):
     return np.concatenate([mfcc_scaled, chroma, mel])
 emotion_map = {
     "01": "neutral",
+    "02": "calm",
     "03": "happy",
     "04": "sad",
     "05": "angry",
-    "06": "fear"
+    "06": "fear",
+    "07": "disgust",
+    "08": "surprised"
 }
 
 dataset_path = "dataset/"
@@ -53,6 +56,7 @@ X = np.array(X)
 y = np.array(y)
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 model = MLPClassifier(hidden_layer_sizes=(128, 64, 32), max_iter=1000, solver='adam')
+model.fit(X_train, y_train)
 accuracy = model.score(X_test, y_test)
 print(f"Test Accuracy: {accuracy*100:.2f}%")
 joblib.dump(model, "ser_model.pkl")
